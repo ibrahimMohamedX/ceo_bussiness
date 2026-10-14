@@ -1,37 +1,69 @@
 import type { MetadataRoute } from "next";
+import { getPublishedProjects } from "@/src/lib/public/projects";
+import { getPublishedBlogPosts } from "@/src/lib/public/blog";
+import { localizedUrl } from "@/src/lib/seo";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://archai-website-navy.vercel.app";
+/**
+ * Canonical indexable public routes (§6.4 of the SEO master plan).
+ * Generated from the real route tree + published Firestore content.
+ * Excludes admin, API, drafts, and any non-indexable page.
+ * No fake lastmod / changefreq / priority: lastModified is emitted only
+ * when a trustworthy timestamp exists (Firestore updatedAt).
+ */
+const STATIC_ROUTES = [
+  "",
+  "/about",
+  "/services",
+  "/services/software",
+  "/services/embedded",
+  "/services/ai",
+  "/portfolio",
+  "/blog",
+];
 
-  const locales = ["en", "ar"];
+const LOCALES = ["en", "ar"] as const;
 
-  const routes = [
-    "",
-    "/about",
-    "/services",
-    "/portfolio",
-    "/blog",
-    "/services/software",
-    "/services/embedded",
-    "/services/ai",
-  ];
+function safeDate(value: string | undefined): Date | undefined {
+  if (!value) return undefined;
+  const d = new Date(value);
+  return Number.isNaN(d.getTime()) ? undefined : d;
+}
 
-  const sitemapEntries: MetadataRoute.Sitemap = [];
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const entries: MetadataRoute.Sitemap = [];
 
-  locales.forEach((locale) => {
-    routes.forEach((route) => {
-      let priority = 0.8;
-      if (route === "") priority = 1.0;
-      else if (route.includes("/services/")) priority = 0.7;
+  for (const locale of LOCALES) {
+    for (const route of STATIC_ROUTES) {
+      entries.push({ url: localizedUrl(locale, route) });
+    }
+  }
 
-      sitemapEntries.push({
-        url: `${baseUrl}/${locale}${route}`,
-        lastModified: new Date(),
-        changeFrequency: "weekly",
-        priority,
-      });
-    });
-  });
+  // Published portfolio case studies and blog articles (published only;
+  // drafts/archived are excluded by these queries).
+  try {
+    const [projects, posts] = await Promise.all([
+      getPublishedProjects(),
+      getPublishedBlogPosts(),
+    ]);
 
-  return sitemapEntries;
+    for (const locale of LOCALES) {
+      for (const project of projects) {
+        entries.push({
+          url: localizedUrl(locale, `/portfolio/${project.slug}`),
+          lastModified: safeDate(project.updatedAt),
+        });
+      }
+      for (const post of posts) {
+        entries.push({
+          url: localizedUrl(locale, `/blog/${post.slug}`),
+          lastModified: safeDate(post.updatedAt),
+        });
+      }
+    }
+  } catch {
+    // Firestore unavailable during build is not fatal: ship the static
+    // route inventory rather than a broken/empty sitemap.
+  }
+
+  return entries;
 }

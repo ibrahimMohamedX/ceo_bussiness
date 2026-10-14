@@ -1,12 +1,15 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { headers } from "next/headers";
 import { getMessages } from "next-intl/server";
 import { routing } from "@/src/i18n/routing";
 import { getSiteSettings } from "@/src/lib/public/settings";
 import { cloudinaryUrl } from "@/src/lib/cloudinary/url";
+import { SITE_URL } from "@/src/lib/seo";
 import Providers from "./Providers";
 import { LivingBackground } from "@/components/LivingBackground";
+import SeoJsonLd from "@/components/SeoJsonLd";
 import "../globals.css";
 
 /* ── Font system ─────────────────────────────────────────────────
@@ -48,11 +51,37 @@ export async function generateMetadata(): Promise<Metadata> {
     siteSettings?.brandLogoResourceType ?? "image",
   );
 
+  // Preview-host guard (§2.3 of the SEO master plan): the verified
+  // production host is SITE_URL (the same single source used for
+  // canonicals and the sitemap). Any other hostname — a Vercel preview
+  // deployment or localhost — serves `noindex` so preview copies can
+  // never compete with production in search. Production (= SITE_URL)
+  // inherits the default indexable state; it is never noindexed.
+  const headerList = await headers();
+  const runtimeHost =
+    headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "";
+  const isVerifiedProductionHost =
+    runtimeHost.toLowerCase() === new URL(SITE_URL).host.toLowerCase();
+
   return {
-    title: "Nodal — Engineering Design Foundation",
+    metadataBase: new URL(SITE_URL),
+    ...(!isVerifiedProductionHost && {
+      robots: {
+        index: false,
+        follow: false,
+        googleBot: {
+          index: false,
+          follow: false,
+        },
+      },
+    }),
+    title: {
+      default: "Archai Solutions | Software, Embedded Systems & AI",
+      template: "%s | Archai Solutions",
+    },
     description:
-      "A precise visual language for software engineering, embedded systems, and artificial intelligence.",
-    generator: "Nodal",
+      "Archai Solutions engineers custom software, embedded systems, and AI-powered products.",
+    generator: "Archai Solutions",
     verification: {
       google: "sGewejYP9poKmGMD-XSbmhveGhP2MeeYX2m6Qc1jlEw",
     },
@@ -105,6 +134,7 @@ export default async function LocaleLayout({
           {children}
         </Providers>
 
+        <SeoJsonLd />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

@@ -225,7 +225,7 @@ export default function BlogPostClient({
       <article className="blog-detail" aria-labelledby="blog-detail-title">
         <header className="blog-detail-header">
           <a className="blog-detail-back" href={blogHref}>
-            â† {t("BlogPage.articles.eyebrow")}
+            ← {t("BlogPage.articles.eyebrow")}
           </a>
 
           {post.category && (

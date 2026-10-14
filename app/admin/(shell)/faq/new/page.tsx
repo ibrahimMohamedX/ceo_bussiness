@@ -72,7 +72,7 @@ export default function FaqFormPage() {
           href="/admin/faq"
           className="rounded border border-[var(--border)] px-3 py-1.5 text-[12px] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)]"
         >
-          â† Back
+          ← Back
         </a>
       </div>
 

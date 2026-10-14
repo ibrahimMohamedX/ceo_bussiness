@@ -1,6 +1,40 @@
 {
+  "metadata": {
+    "home": {
+      "title": "Archai Solutions | Software, Embedded Systems & AI",
+      "description": "Archai Solutions engineers custom software, embedded systems, and AI-powered products. Explore our engineering services and project case studies."
+    },
+    "services": {
+      "title": "Software, Embedded Systems & AI Services | Archai Solutions",
+      "description": "Explore Archai Solutions' software engineering, embedded firmware, and AI services—from requirements and architecture through implementation and validation."
+    },
+    "servicesSoftware": {
+      "title": "Custom Software Development Services | Archai Solutions",
+      "description": "Custom business software and web application development by Archai Solutions—from requirements and architecture through implementation and validation."
+    },
+    "servicesEmbedded": {
+      "title": "Embedded Systems & Firmware Development | Archai Solutions",
+      "description": "Embedded systems and firmware development by Archai Solutions: requirements, architecture, implementation, and hardware-aware validation."
+    },
+    "servicesAi": {
+      "title": "AI Solutions & Application Development | Archai Solutions",
+      "description": "Applied AI solutions for businesses by Archai Solutions: machine learning, computer vision, and LLM integration built into real products."
+    },
+    "about": {
+      "title": "About Archai Solutions | Engineering Approach & Team",
+      "description": "Learn how Archai Solutions approaches software engineering, embedded systems, and AI through clear requirements, thoughtful architecture, implementation, and validation."
+    },
+    "portfolio": {
+      "title": "Software Project Portfolio & Case Studies | Archai Solutions",
+      "description": "Explore software and technology case studies covering POS and order management, team productivity, ERP workflows, NFC digital identity, campaign scheduling, and tracking platforms."
+    },
+    "blog": {
+      "title": "Engineering Notes on Software, Embedded Systems & AI | Archai Solutions",
+      "description": "Practical engineering articles from Archai Solutions on software architecture, embedded firmware, applied AI, and building reliable digital products."
+    }
+  },
   "Navbar": {
-    "brand": "NODAL",
+    "brand": "Archai",
     "links": {
       "services": "Services",
       "industries": "Industries",
@@ -223,7 +257,7 @@
         "line1": "Technical thinking,",
         "line2": "written clearly."
       },
-      "description": "Short engineering notes from the PROJEX team on software, embedded systems, and AI. Practical. Precise. Written by engineers, for engineers."
+      "description": "Short engineering notes from the Archai Solutions team on software, embedded systems, and AI. Practical. Precise. Written by engineers, for engineers."
     },
     "categories": {
       "eyebrow": "TOPICS",
@@ -953,7 +987,7 @@
     }
   },
   "WhyProjex": {
-    "eyebrow": "WHY PROJEX",
+    "eyebrow": "WHY ARCHAI",
     "title": {
       "line1": "Why leading",
       "line2": "teams choose us."
@@ -1091,7 +1125,7 @@
       "resources": {
         "heading": "Resources",
         "links": {
-          "whyProjex": "Why NODAL",
+          "whyProjex": "Why Archai",
           "testimonials": "Testimonials",
           "faq": "FAQ",
           "blog": "Engineering Notes",
@@ -1106,7 +1140,7 @@
       }
     },
     "social": {
-      "label": "Follow NODAL",
+      "label": "Follow Archai",
       "github": "GitHub",
       "linkedin": "LinkedIn",
       "twitter": "Twitter",
@@ -1126,7 +1160,7 @@
         "line1": "Engineering at",
         "line2": "the core."
       },
-      "description": "NODAL is an engineering and technology practice that turns requirements into reliable products. Everything we build starts from the same place: a conviction that precision, measureable quality, and a clear method are what make software, embedded systems, and AI work in the real world.",
+      "description": "Archai Solutions is an engineering and technology practice that turns requirements into reliable products. Everything we build starts from the same place: a conviction that precision, measureable quality, and a clear method are what make software, embedded systems, and AI work in the real world.",
       "primaryCta": "Start your project",
       "secondaryCta": "Explore our values"
     },

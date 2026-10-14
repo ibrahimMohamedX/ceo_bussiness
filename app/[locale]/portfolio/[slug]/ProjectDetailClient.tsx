@@ -257,7 +257,7 @@ export default function ProjectDetailClient({
       <article className="blog-detail" aria-labelledby="project-detail-title">
         <header className="blog-detail-header">
           <a className="blog-detail-back" href={portfolioHref}>
-            â† {t.has("detail.back") ? t("detail.back") : "Back to Projects"}
+            ← {t.has("detail.back") ? t("detail.back") : "Back to Projects"}
           </a>
           {project.category && (
             <span className="blog-post-category">{project.category}</span>

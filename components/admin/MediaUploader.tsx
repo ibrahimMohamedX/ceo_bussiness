@@ -374,7 +374,7 @@ export function MediaUploader({
                           aria-label="Move earlier"
                           className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-40"
                         >
-                          â†
+                          ←
                         </button>
                         <button
                           type="button"
@@ -383,7 +383,7 @@ export function MediaUploader({
                           aria-label="Move later"
                           className="rounded border border-[var(--border)] px-1.5 py-0.5 text-[10px] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] disabled:opacity-40"
                         >
-                          â†’
+                          →
                         </button>
                       </span>
                     )}

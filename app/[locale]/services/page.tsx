@@ -1,6 +1,15 @@
 import { getPublishedServices } from '@/src/lib/public/services'
 import { getSiteSettings } from '@/src/lib/public/settings'
 import ServicesPageClient from './ServicesPageClient'
+import { getTranslations } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/src/lib/seo'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'metadata.services' })
+  return pageMetadata({ locale, path: '/services', title: t('title'), description: t('description') })
+}
 
 /* ------------------------------------------------------------------ */
 /*  Services page (Server Component)                                   */

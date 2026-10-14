@@ -1,0 +1,39 @@
+url,locale,route_type,sitemap_before,sitemap_after,status_before,canonical_before,title_before,description_before,h1,lang_dir,indexable_before,indexable_after,notes
+https://archai-website-navy.vercel.app/,en,root-redirect,yes (as /en),redirects 308,/ → 307 → /en,none,Nodal — Engineering Design Foundation,generic template description,n/a,en/ltr,yes (duplicate),consolidated,Root now 308s to /en (permanent). Fixed from 307.
+https://archai-website-navy.vercel.app/en,en,home,yes,yes,200,none (was missing),Nodal — Engineering Design Foundation (was sitewide duplicate),A precise visual language... (template),Archai Solutions positioning H1,en/ltr,yes,yes,Unique title/desc + canonical + hreflang + OG + JSON-LD added. "WHY PROJEX" eyebrow and "•" mojibake fixed.
+https://archai-website-navy.vercel.app/ar,ar,home,yes,yes,200,none,نودال template title (duplicate),template description,نفس الهوم العربية,ar/rtl,yes,yes,Same fixes in Arabic. Navbar brand نودال → أرشاي.
+https://archai-website-navy.vercel.app/en/about,en,about,yes,yes,200,none,Nodal — Engineering Design Foundation (duplicate),none unique,About H1,en/ltr,yes,yes,Body text "NODAL is an engineering practice" rebranded to Archai Solutions via messages.
+https://archai-website-navy.vercel.app/ar/about,ar,about,yes,yes,200,none,duplicate,none unique,عن الشركة,ar/rtl,yes,yes,Arabic body نودال → أرشاي.
+https://archai-website-navy.vercel.app/en/services,en,services-index,yes,yes,200,none,duplicate,none unique,Services H1,en/ltr,yes,yes,Unique metadata added.
+https://archai-website-navy.vercel.app/ar/services,ar,services-index,yes,yes,200,none,duplicate,none unique,الخدمات,ar/rtl,yes,yes,Unique Arabic metadata added.
+https://archai-website-navy.vercel.app/en/services/software,en,service-detail,yes,yes,200,none,duplicate,none unique,Software engineering H1,en/ltr,yes,yes,Unique metadata (custom software dev).
+https://archai-website-navy.vercel.app/ar/services/software,ar,service-detail,yes,yes,200,none,duplicate,none unique,هندسة البرمجيات,ar/rtl,yes,yes,Unique Arabic metadata.
+https://archai-website-navy.vercel.app/en/services/embedded,en,service-detail,yes,yes,200,none,duplicate,none unique,Embedded H1,en/ltr,yes,yes,Unique metadata (embedded/firmware).
+https://archai-website-navy.vercel.app/ar/services/embedded,ar,service-detail,yes,yes,200,none,duplicate,none unique,الأنظمة المدمجة,ar/rtl,yes,yes,Unique Arabic metadata.
+https://archai-website-navy.vercel.app/en/services/ai,en,service-detail,yes,yes,200,none,duplicate,none unique,AI H1,en/ltr,yes,yes,Unique metadata (AI solutions).
+https://archai-website-navy.vercel.app/ar/services/ai,ar,service-detail,yes,yes,200,none,duplicate,none unique,الذكاء الاصطناعي,ar/rtl,yes,yes,Unique Arabic metadata.
+https://archai-website-navy.vercel.app/en/portfolio,en,portfolio-index,yes,yes,200,none,duplicate,none unique,Portfolio H1,en/ltr,yes,yes,Unique metadata; cards link to real detail routes.
+https://archai-website-navy.vercel.app/ar/portfolio,ar,portfolio-index,yes,yes,200,none,duplicate,none unique,الأعمال,ar/rtl,yes,yes,Nazamly card shows English text on AR page (Firestore content gap — owner action).
+https://archai-website-navy.vercel.app/en/portfolio/wep-pos-order-management,en,case-study,NO (missing),yes,200,none,unique from Firestore,unique from Firestore,WEP POS H1,en/ltr,yes,yes,Added to sitemap; canonical+hreflang added; "â† Back" mojibake fixed.
+https://archai-website-navy.vercel.app/ar/portfolio/wep-pos-order-management,ar,case-study,NO (missing),yes,200,none,unique,unique,WEP POS,ar/rtl,yes,yes,Same.
+https://archai-website-navy.vercel.app/en/portfolio/archai-hub-project-management,en,case-study,NO (missing),yes,200,none,unique,unique,Archai Hub,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/archai-hub-project-management,ar,case-study,NO (missing),yes,200,none,unique,unique,Archai Hub,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/archai-idea-discovery-platform,en,case-study,NO (missing),yes,200,none,unique,unique,Idea Discovery,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/archai-idea-discovery-platform,ar,case-study,NO (missing),yes,200,none,unique,unique,Idea Discovery,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/archai-tasks-center,en,case-study,NO (missing),yes,200,none,unique,unique,Tasks Center,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/archai-tasks-center,ar,case-study,NO (missing),yes,200,none,unique,unique,Tasks Center,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/mycard-nfc-digital-cards,en,case-study,NO (missing),yes,200,none,unique,unique,MyCard NFC,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/mycard-nfc-digital-cards,ar,case-study,NO (missing),yes,200,none,unique,unique,MyCard NFC,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/campaignflow-content-scheduler,en,case-study,NO (missing),yes,200,none,unique,unique,CampaignFlow,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/campaignflow-content-scheduler,ar,case-study,NO (missing),yes,200,none,unique,unique,CampaignFlow,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/affiliate-tracking-platform,en,case-study,NO (missing),yes,200,none,unique,unique,Affiliate Tracking,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/affiliate-tracking-platform,ar,case-study,NO (missing),yes,200,none,unique,unique,Affiliate Tracking,ar/rtl,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/en/portfolio/nazamly-erp,en,case-study,NO (missing),yes,200,none,unique,unique,Nazamly ERP,en/ltr,yes,yes,Added to sitemap.
+https://archai-website-navy.vercel.app/ar/portfolio/nazamly-erp,ar,case-study,NO (missing),yes,200,none,unique,unique,Nazamly ERP,ar/rtl,yes,yes,Added to sitemap. AR title/summary falls back to English (content gap).
+https://archai-website-navy.vercel.app/en/blog,en,blog-index,yes,yes,200,none,duplicate,none unique,Engineering Notes H1,en/ltr,yes,yes (thin — see content plan),Empty archive; keep indexable per explicit strategy decision; roadmap in content-plan.md.
+https://archai-website-navy.vercel.app/ar/blog,ar,blog-index,yes,yes,200,none,duplicate,none unique,المذكرات,ar/rtl,yes,yes (thin),Same as EN.
+https://archai-website-navy.vercel.app/en/blog/<slug>,en,article-detail,n/a,auto on publish,404 until published,auto,auto on publish,auto,auto,en/ltr,n/a,yes when real post exists,Sitemap includes published posts only; empty today (no articles in Firestore).
+https://archai-website-navy.vercel.app/ar/blog/<slug>,ar,article-detail,n/a,auto on publish,404 until published,auto,auto,auto,auto,ar/rtl,n/a,yes when published,Same.
+/admin (all paths),en,private-admin,excluded,excluded,200/302,none,admin console,none,console,en/ltr,robots.txt disallow + meta noindex added,never indexable,/admin tree fully non-indexable (§6.4).
+/api/* and /admin/api/*,n/a,private-api,excluded,excluded,405/401/404,none,none,none,none,n/a,robots.txt disallow,never indexable,Private API surface.
+/nonexistent,en,404-test,excluded,excluded,404,none,404 page,none,404 content,en/ltr,n/a,n/a,Proper HTTP 404 confirmed (not a soft 404) in live crawl and local test.

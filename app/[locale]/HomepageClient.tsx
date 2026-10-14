@@ -752,7 +752,7 @@ export default function HomepageClient({
           <Reveal delay={0}>
             <div className="eyebrow">
               <span className="eyebrow-dot" /> {t("Hero.eyebrow.software")}{" "}
-              <span>â€¢</span> {t("Hero.eyebrow.embedded")} <span>â€¢</span>{" "}
+              <span>•</span> {t("Hero.eyebrow.embedded")} <span>•</span>{" "}
               {t("Hero.eyebrow.ai")}
             </div>
           </Reveal>

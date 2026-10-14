@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getPublishedBlogPostBySlug } from '@/src/lib/public/blog'
 import { getSiteSettings } from '@/src/lib/public/settings'
 import BlogPostClient from './BlogPostClient'
+import { localizedAlternates, SITE_NAME, toAppLocale } from '@/src/lib/seo'
 
 /* ------------------------------------------------------------------ */
 /*  Blog post detail page (Server Component)                           */
@@ -24,15 +25,17 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   const title = post.title[displayLocale]?.trim() || post.title.en?.trim() || ''
   const description =
     post.excerpt[displayLocale]?.trim() || post.excerpt.en?.trim() || ''
+  const fullTitle = `${title} | ${SITE_NAME}`
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
+    alternates: localizedAlternates(toAppLocale(locale), `/blog/${post.slug}`),
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       type: 'article',
-      locale: locale === 'ar' ? 'ar' : 'en',
+      locale: locale === 'ar' ? 'ar_EG' : 'en_US',
       publishedTime: post.publishedAt,
     },
   }

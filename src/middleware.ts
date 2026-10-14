@@ -1,4 +1,4 @@
-﻿import createMiddleware from 'next-intl/middleware'
+import createMiddleware from 'next-intl/middleware'
 import { NextResponse, type NextRequest } from 'next/server'
 import { routing } from './i18n/routing'
 
@@ -36,8 +36,24 @@ function redirectLocaleAdmin(request: NextRequest) {
   return NextResponse.redirect(url, 308)
 }
 
+// Root → default locale must be a PERMANENT redirect (308) so the bare
+// hostname does not linger as a temporary duplicate of /en (§6.2 of the
+// SEO master plan). next-intl's own root redirect is 307 (temporary), so
+// this explicit case must run before the intl middleware takes over.
+// Query params (e.g. campaign tags) are carried through.
+function redirectRootPermanently(request: NextRequest) {
+  if (request.nextUrl.pathname !== '/') return undefined
+  const url = request.nextUrl.clone()
+  url.pathname = `/${routing.defaultLocale}`
+  return NextResponse.redirect(url, 308)
+}
+
 export default function proxy(request: NextRequest) {
-  return redirectLocaleAdmin(request) ?? intlMiddleware(request)
+  return (
+    redirectRootPermanently(request) ??
+    redirectLocaleAdmin(request) ??
+    intlMiddleware(request)
+  )
 }
 
 export const config = {

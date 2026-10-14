@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import { useRouter, useParams } from "next/navigation";
@@ -153,7 +153,7 @@ export default function TestimonialForm({
           </p>
         </div>
         <Link href="/admin/testimonials" className={cls.btnGhost}>
-          â† Back to Testimonials
+          ← Back to Testimonials
         </Link>
       </div>
 

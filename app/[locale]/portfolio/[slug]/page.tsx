@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { getPublishedProjectBySlug } from '@/src/lib/public/projects'
 import { getSiteSettings } from '@/src/lib/public/settings'
 import ProjectDetailClient from './ProjectDetailClient'
+import { localizedAlternates, SITE_NAME, toAppLocale } from '@/src/lib/seo'
 
 /* ------------------------------------------------------------------ */
 /*  Portfolio project detail page (Server Component)                   */
@@ -23,15 +24,18 @@ export async function generateMetadata({ params }: PortfolioProjectPageProps): P
   const displayLocale = locale === 'ar' ? 'ar' : 'en'
   const title = project.title[displayLocale]?.trim() || project.title.en?.trim() || ''
   const description = project.summary[displayLocale]?.trim() || project.summary.en?.trim() || ''
+  const fullTitle = `${title} | ${SITE_NAME}`
+  const path = `/portfolio/${project.slug}`
 
   return {
-    title,
+    title: { absolute: fullTitle },
     description,
+    alternates: localizedAlternates(toAppLocale(locale), path),
     openGraph: {
-      title,
+      title: fullTitle,
       description,
       type: 'article',
-      locale: locale === 'ar' ? 'ar' : 'en',
+      locale: locale === 'ar' ? 'ar_EG' : 'en_US',
     },
   }
 }

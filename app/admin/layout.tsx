@@ -38,6 +38,12 @@ export async function generateMetadata(): Promise<Metadata> {
   );
 
   return {
+    // The admin console is a private, non-public tree: never indexable
+    // (§6.4 of the SEO master plan — private routes stay out of search).
+    robots: {
+      index: false,
+      follow: false,
+    },
     icons: {
       icon: logoUrl
         ? [{ url: logoUrl }]

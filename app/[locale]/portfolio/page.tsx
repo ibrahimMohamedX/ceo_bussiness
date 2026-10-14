@@ -1,6 +1,15 @@
 import { getPublishedProjects } from '@/src/lib/public/projects'
 import { getSiteSettings } from '@/src/lib/public/settings'
 import PortfolioPageClient from './PortfolioPageClient'
+import { getTranslations } from 'next-intl/server'
+import type { Metadata } from 'next'
+import { pageMetadata } from '@/src/lib/seo'
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params
+  const t = await getTranslations({ locale, namespace: 'metadata.portfolio' })
+  return pageMetadata({ locale, path: '/portfolio', title: t('title'), description: t('description') })
+}
 
 /* ------------------------------------------------------------------ */
 /*  Portfolio page (Server Component)                                  */
