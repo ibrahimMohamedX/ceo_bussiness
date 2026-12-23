@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'metadata.home' })
   return pageMetadata({ locale, path: '', title: t('title'), description: t('description') })
 }
-import HomepageClient from './HomepageClient'
+import Home2 from './Home2'
 
 /* ------------------------------------------------------------------ */
 /*  Homepage (Server Component)                                       */
@@ -26,13 +26,12 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const faqs = await getPublishedFaqs()
   const siteSettings = await getSiteSettings()
 
+  // featuredTestimonials and faqs are still fetched for the pages that use
+  // them; the redesigned homepage shows work, offer, process and contact only.
+  void featuredTestimonials
+  void faqs
+
   return (
-    <HomepageClient
-      locale={locale}
-      featuredProjects={featuredProjects}
-      featuredTestimonials={featuredTestimonials}
-      faqs={faqs}
-      siteSettings={siteSettings}
-    />
+    <Home2 locale={locale} projects={featuredProjects} siteSettings={siteSettings} />
   )
 }

@@ -1410,5 +1410,114 @@
       "hours": "Response time",
       "hoursValue": "Within one business day, Sunday to Thursday."
     }
+  },
+  "Home2": {
+    "nav": {
+      "label": "Main navigation",
+      "work": "Work",
+      "services": "Services",
+      "about": "About",
+      "contact": "Contact",
+      "cta": "Start a project",
+      "menu": "Open menu",
+      "close": "Close menu"
+    },
+    "hero": {
+      "eyebrow": "Cairo · software and embedded systems",
+      "title1": "We build the systems",
+      "title2": "your business runs on.",
+      "lead": "Order systems, ERP, dashboards and device firmware. A small engineering team in Cairo, working in Arabic and English, from the first sketch to the handover.",
+      "primary": "Start a project",
+      "secondary": "See the work"
+    },
+    "facts": {
+      "systems": {
+        "label": "Systems in the portfolio"
+      },
+      "focus": {
+        "label": "What we build",
+        "value": "POS · ERP · firmware"
+      },
+      "languages": {
+        "label": "Languages",
+        "value": "Arabic · English"
+      },
+      "base": {
+        "label": "Based in",
+        "value": "Cairo, Egypt"
+      }
+    },
+    "work": {
+      "title": "Selected work",
+      "lead": "Systems we designed, built and shipped. Screenshots are from the running product, not mockups.",
+      "all": "All work",
+      "empty": "Work is being added right now. Ask us and we will show you the closest thing we have built."
+    },
+    "services": {
+      "title": "What we do",
+      "lead": "Three things, done properly. If your project does not fit one of them, say so in the form and we will tell you honestly whether we are the right team.",
+      "all": "All services",
+      "items": {
+        "systems": {
+          "title": "Business systems",
+          "body": "Point of sale, orders, inventory, HR and ERP. Built to run on the counter of a real shop, not in a demo.",
+          "points": [
+            "POS and order management",
+            "ERP and back office",
+            "Dashboards and reporting"
+          ]
+        },
+        "embedded": {
+          "title": "Embedded and hardware",
+          "body": "Firmware, controllers and the app that talks to them. The device and the software are built together.",
+          "points": [
+            "ESP32 and Arduino controllers",
+            "Sensors, relays and machine control",
+            "Companion mobile or desktop app"
+          ]
+        },
+        "product": {
+          "title": "Web and mobile products",
+          "body": "Websites, dashboards and mobile apps that need to look right and stay fast, in Arabic and English.",
+          "points": [
+            "Next.js websites and portals",
+            "Flutter apps for Android and Windows",
+            "Arabic and English interfaces"
+          ]
+        }
+      }
+    },
+    "process": {
+      "title": "How we work",
+      "steps": {
+        "one": {
+          "title": "A short call",
+          "body": "You describe the problem in your own words. We ask the questions that decide the shape of the work."
+        },
+        "two": {
+          "title": "A written scope",
+          "body": "What is included, what it costs and when it lands. One page, in Arabic or English, agreed before anything is built."
+        },
+        "three": {
+          "title": "Build in short cycles",
+          "body": "You see working software every week or two, not a surprise at the end."
+        },
+        "four": {
+          "title": "Handover and support",
+          "body": "The code, the accounts and a walkthrough are yours. Support continues after delivery."
+        }
+      }
+    },
+    "contact": {
+      "title": "Tell us what you are building.",
+      "body": "Send a short brief and an engineer answers, not a sales script. Usually within one business day.",
+      "cta": "Open the contact form"
+    },
+    "footer": {
+      "line": "Software and embedded systems, built in Cairo.",
+      "siteHeading": "Site",
+      "contactHeading": "Contact",
+      "notes": "Engineering notes"
+    }
   }
 }
