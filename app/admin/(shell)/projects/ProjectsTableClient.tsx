@@ -88,7 +88,7 @@ export default function ProjectsTableClient({ projects }: ProjectsTableClientPro
             {
               key: 'featured',
               content: p.featured ? (
-                <span className="text-green-400">âœ“</span>
+                <span className="text-green-400">✓</span>
               ) : (
                 <span className="text-[var(--muted-foreground)]/50">—</span>
               ),

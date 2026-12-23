@@ -19,6 +19,9 @@ const STATIC_ROUTES = [
   "/services/ai",
   "/portfolio",
   "/blog",
+  "/contact",
+  "/privacy",
+  "/terms",
 ];
 
 const LOCALES = ["en", "ar"] as const;

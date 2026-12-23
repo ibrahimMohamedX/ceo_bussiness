@@ -148,9 +148,9 @@ async function toRecord(projectId: string): Promise<ProjectRecord> {
   }
 }
 
-export async function requireAdminForProjects(
+export function requireAdminForProjects(
   session: AdminSession | null
-): Promise<AdminSession> {
+): AdminSession {
   return requireRole(session, 'content')
 }
 

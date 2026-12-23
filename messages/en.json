@@ -31,6 +31,10 @@
     "blog": {
       "title": "Engineering Notes on Software, Embedded Systems & AI | Archai Solutions",
       "description": "Practical engineering articles from Archai Solutions on software architecture, embedded firmware, applied AI, and building reliable digital products."
+    },
+    "contact": {
+      "title": "Contact Archai Solutions | Tell us what you are building",
+      "description": "Send a short brief and an engineer replies within one business day. Software, embedded systems and AI, built in Cairo and delivered anywhere."
     }
   },
   "Navbar": {
@@ -94,19 +98,31 @@
       "software": {
         "title": "Software Engineering",
         "description": "Architecting scalable, maintainable software systems built for performance and longevity. From cloud infrastructure to developer tooling.",
-        "tags": ["Systems Architecture", "Cloud-Native", "DevOps"],
+        "tags": [
+          "Systems Architecture",
+          "Cloud-Native",
+          "DevOps"
+        ],
         "link": "Learn More"
       },
       "embedded": {
         "title": "Embedded Systems",
         "description": "Precision firmware and hardware-aware software for microcontrollers, FPGAs, and edge devices where reliability and latency matter.",
-        "tags": ["Firmware", "RTOS", "Edge Computing"],
+        "tags": [
+          "Firmware",
+          "RTOS",
+          "Edge Computing"
+        ],
         "link": "Learn More"
       },
       "ai": {
         "title": "Artificial Intelligence",
         "description": "Intelligent systems that perceive, reason, and decide. From computer vision to predictive analytics and generative AI solutions.",
-        "tags": ["Machine Learning", "Computer Vision", "LLMs"],
+        "tags": [
+          "Machine Learning",
+          "Computer Vision",
+          "LLMs"
+        ],
         "link": "Learn More"
       }
     }
@@ -210,19 +226,34 @@
       {
         "title": "Orion Avionics Suite",
         "summary": "Safety-critical flight control software for next-gen commercial aircraft. DO-178C Level A certified with real-time deterministic scheduling.",
-        "tags": ["C++", "Ada", "VxWorks", "DO-178C"],
+        "tags": [
+          "C++",
+          "Ada",
+          "VxWorks",
+          "DO-178C"
+        ],
         "cta": "View Case Study"
       },
       {
         "title": "Apex Digital Twin Platform",
         "summary": "Industrial IoT platform enabling predictive maintenance across 200+ factory sites. 40% reduction in unplanned downtime.",
-        "tags": ["TypeScript", "Rust", "Kafka", "Kubernetes"],
+        "tags": [
+          "TypeScript",
+          "Rust",
+          "Kafka",
+          "Kubernetes"
+        ],
         "cta": "View Case Study"
       },
       {
         "title": "VitalLink Medical Gateway",
         "summary": "FDA Class IIb compliant connectivity hub for critical care devices. Secure HL7/FHIR integration with hospital EMR systems.",
-        "tags": ["C", "Zephyr RTOS", "BLE", "TLS 1.3"],
+        "tags": [
+          "C",
+          "Zephyr RTOS",
+          "BLE",
+          "TLS 1.3"
+        ],
         "cta": "View Case Study"
       }
     ]
@@ -244,7 +275,7 @@
         "line1": "Projects we",
         "line2": "engineered."
       },
-      "description": "Three representative systems shipped across aerospace, manufacturing, and healthcare. Built to production grade — measured, validated, and supported through their full lifecycle."
+      "description": "Systems we designed, built and shipped end to end: business platforms, embedded products and internal tools running in production today."
     },
     "detail": {
       "back": "All Work"
@@ -300,37 +331,61 @@
           "category": "Embedded",
           "title": "Designing firmware that survives power loss",
           "summary": "How we structure embedded firmware around transactional state so a system can lose power at any instant and still recover to a known, safe state.",
-          "tags": ["RTOS", "Robustness", "C++"]
+          "tags": [
+            "RTOS",
+            "Robustness",
+            "C++"
+          ]
         },
         {
           "category": "Software",
           "title": "Structured logging beyond the console",
           "summary": "Why machine-readable, correlated logs scale better than human-readable output when diagnosing distributed systems in production.",
-          "tags": ["Observability", "SLOs", "Reliability"]
+          "tags": [
+            "Observability",
+            "SLOs",
+            "Reliability"
+          ]
         },
         {
           "category": "AI",
           "title": "Grounding model output: retrieval before generation",
           "summary": "A practical look at retrieval-augmented generation and why grounding an answer in documents you control beats hoping for a memorized one.",
-          "tags": ["RAG", "LLMs", "Principles"]
+          "tags": [
+            "RAG",
+            "LLMs",
+            "Principles"
+          ]
         },
         {
           "category": "Software",
           "title": "Measuring real-world performance, not benchmarks",
           "summary": "Why we instrument the critical path of production systems and view performance as a property of the running system rather than a lab number.",
-          "tags": ["Performance", "Profiling", "Design"]
+          "tags": [
+            "Performance",
+            "Profiling",
+            "Design"
+          ]
         },
         {
           "category": "Embedded",
           "title": "Interrupt latency and deterministic systems",
           "summary": "How careful interrupt design and bounded response times let embedded systems meet strict timing guarantees under real load.",
-          "tags": ["RTOS", "Timing", "Hardware"]
+          "tags": [
+            "RTOS",
+            "Timing",
+            "Hardware"
+          ]
         },
         {
           "category": "AI",
           "title": "Edge inference for constrained hardware",
           "summary": "A guide to running inference on devices with limited compute and memory, and the trade-offs that shape where a model is deployed.",
-          "tags": ["Edge AI", "Optimization", "Deployment"]
+          "tags": [
+            "Edge AI",
+            "Optimization",
+            "Deployment"
+          ]
         }
       ]
     },
@@ -375,7 +430,11 @@
       "title": "The software layer of your most ambitious systems.",
       "lede": "We design and deliver production-grade software across the stack — bringing precision, reliability, and measurable performance to everything we ship.",
       "desc": "Every engagement starts with a disciplined spec and ends with a system that runs for years. We own the full lifecycle: discovery, architecture, development, testing, deployment, and long-term support.",
-      "tags": ["Systems Architecture", "Cloud-Native", "Developer Tooling"],
+      "tags": [
+        "Systems Architecture",
+        "Cloud-Native",
+        "Developer Tooling"
+      ],
       "link": "Explore the Process"
     },
     "capabilities": {
@@ -506,7 +565,11 @@
       "title": "The intelligence embedded in real-world hardware.",
       "lede": "We design firmware and embedded software that runs reliably on real silicon — deterministic, resource-conscious, and built to the physical limits of the device.",
       "desc": "From bare-metal firmware to real-time operating systems and edge deployments, we own the full stack of the device. Requirements, schematics, firmware, integration, and on-device validation.",
-      "tags": ["Firmware Development", "RTOS", "Edge Computing"],
+      "tags": [
+        "Firmware Development",
+        "RTOS",
+        "Edge Computing"
+      ],
       "link": "Explore the Process"
     },
     "capabilities": {
@@ -651,7 +714,11 @@
       "title": "AI integrated into production software.",
       "lede": "We design and ship intelligent systems that perceive, reason, and decide — grounded in real data and validated rigorously before anything ships.",
       "desc": "Every engagement starts with a well-scoped problem and ends with a deployed, monitored system. We own the full lifecycle: problem definition, data and context, model and architecture, development, evaluation, and deployment & monitoring.",
-      "tags": ["Machine Learning", "Computer Vision", "LLMs"],
+      "tags": [
+        "Machine Learning",
+        "Computer Vision",
+        "LLMs"
+      ],
       "link": "Explore the Process"
     },
     "capabilities": {
@@ -1032,7 +1099,7 @@
       "line1": "What partners",
       "line2": "say about us."
     },
-    "description": "Sample testimonials shown for layout preview. Replace with verified client quotes before going live.",
+    "description": "What the teams we worked with say about the work, in their own words.",
     "empty": "No testimonials yet.",
     "cards": {
       "one": {
@@ -1061,31 +1128,19 @@
       "line1": "Questions,",
       "line2": "answered."
     },
-    "description": "Sample frequently asked questions shown for layout preview. Replace with verified FAQ content before going live.",
+    "description": "The questions clients ask us most often, answered plainly. If yours is not here, ask it on the contact page.",
     "items": {
       "one": {
-        "question": "What does a typical engagement look like? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing the engagement lifecycle from discovery through deployment and long-term support. [Sample — replace with verified FAQ content.]"
+        "question": "What does a typical engagement look like?",
+        "answer": "Discovery and a written scope, then build in short cycles you can see, then handover with documentation and a support window."
       },
       "two": {
-        "question": "How do you estimate timelines and pricing? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing how scope, complexity, and milestones inform a transparent, committed timeline. [Sample — replace with verified FAQ content.]"
+        "question": "How do you price a project?",
+        "answer": "Fixed price for a defined scope, or a monthly rate for ongoing work. The number comes after a short call and a written scope, never before."
       },
       "three": {
-        "question": "Do you work on embedded hardware and software together? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing cross-domain engineering across software, firmware, and hardware integration. [Sample — replace with verified FAQ content.]"
-      },
-      "four": {
-        "question": "How is intellectual property and confidentiality handled? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing standard IP assignment, NDAs, and access controls for sensitive work. [Sample — replace with verified FAQ content.]"
-      },
-      "five": {
-        "question": "What support is available after launch? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing maintenance windows, security patches, and capability evolution after deployment. [Sample — replace with verified FAQ content.]"
-      },
-      "six": {
-        "question": "Can you integrate with our existing systems? [Sample — replace with verified FAQ content.]",
-        "answer": "Sample answer describing integration with existing infrastructure, APIs, and data pipelines. [Sample — replace with verified FAQ content.]"
+        "question": "Do you work outside Egypt?",
+        "answer": "Yes. Software and AI work is delivered remotely anywhere. Hardware projects are delivered in person inside Egypt."
       }
     },
     "empty": "No frequently asked questions yet."
@@ -1136,7 +1191,8 @@
       "contact": {
         "heading": "Contact",
         "prompt": "Have a project in mind? Start a conversation with our engineering team.",
-        "cta": "Start your project"
+        "cta": "Start your project",
+        "location": "Cairo, Egypt"
       }
     },
     "social": {
@@ -1148,7 +1204,7 @@
       "facebook": "Facebook"
     },
     "bottomBar": {
-      "copyright": "© {year}All rights reserved.",
+      "copyright": "© {year} All rights reserved.",
       "privacy": "Privacy Policy",
       "terms": "Terms of Service"
     }
@@ -1300,5 +1356,59 @@
     "title": "Page not found",
     "message": "The page you're looking for doesn't exist or has moved.",
     "homeCta": "Return Home"
+  },
+  "ContactPage": {
+    "eyebrow": "START A PROJECT",
+    "title": {
+      "line1": "Tell us what",
+      "line2": "you are building."
+    },
+    "description": "Send a short brief and you will get a reply from an engineer, not a sales script. We answer within one business day, Sunday to Thursday.",
+    "form": {
+      "name": "Your name",
+      "namePlaceholder": "Ahmed Hassan",
+      "email": "Email",
+      "emailPlaceholder": "you@company.com",
+      "phone": "Phone (optional)",
+      "phonePlaceholder": "+20 100 000 0000",
+      "company": "Company (optional)",
+      "companyPlaceholder": "Company name",
+      "service": "What do you need?",
+      "servicePlaceholder": "Choose one",
+      "services": {
+        "software": "Software, web or mobile app",
+        "embedded": "Embedded systems or hardware",
+        "ai": "AI or automation",
+        "consulting": "Consulting or technical audit",
+        "other": "Something else"
+      },
+      "budget": "Budget (optional)",
+      "budgetPlaceholder": "Prefer not to say",
+      "budgets": {
+        "notSure": "Not sure yet",
+        "under25": "Under 25,000 EGP",
+        "25to75": "25,000 - 75,000 EGP",
+        "75to200": "75,000 - 200,000 EGP",
+        "over200": "Over 200,000 EGP"
+      },
+      "message": "Tell us about the project",
+      "messagePlaceholder": "What are you building, what is the deadline, and what exists today?",
+      "submit": "Send inquiry",
+      "sending": "Sending...",
+      "successTitle": "Thank you, {name}.",
+      "success": "Your inquiry reached us. You will hear back from an engineer within one business day.",
+      "another": "Send another inquiry",
+      "errorTitle": "That did not go through.",
+      "error": "Please check the fields and try again, or message us on WhatsApp.",
+      "privacy": "We use your details only to answer this inquiry."
+    },
+    "aside": {
+      "title": "Prefer to talk first?",
+      "phone": "Call or WhatsApp",
+      "email": "Email",
+      "address": "Where we are",
+      "hours": "Response time",
+      "hoursValue": "Within one business day, Sunday to Thursday."
+    }
   }
 }

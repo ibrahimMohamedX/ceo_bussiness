@@ -184,7 +184,7 @@ async function toRecord(postId: string): Promise<BlogPostRecord> {
   };
 }
 
-export async function requireAdminForBlog(
+export function requireAdminForBlog(
   session: AdminSession | null,
 ): Promise<AdminSession> {
   return requireRole(session, "content");

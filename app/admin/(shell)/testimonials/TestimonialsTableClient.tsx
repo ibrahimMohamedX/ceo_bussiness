@@ -84,7 +84,7 @@ export default function TestimonialsTableClient({ testimonials }: TestimonialsTa
             {
               key: 'featured',
               content: t.featured ? (
-                <span className="text-green-400">âœ“</span>
+                <span className="text-green-400">✓</span>
               ) : (
                 <span className="text-[var(--muted-foreground)]/50">—</span>
               ),

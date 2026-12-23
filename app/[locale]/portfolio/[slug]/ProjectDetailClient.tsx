@@ -1,5 +1,10 @@
 "use client";
 import { getProjectCtaUrl } from "@/src/lib/project-cta";
+import {
+  getCompanyEmail,
+  getCompanyPhoneDigits,
+  getCompanyPhoneDisplay,
+} from "@/src/lib/project-cta";
 import { FooterBrandLogo } from "@/components/FooterBrandLogo";
 import { Brand } from "@/components/Brand";
 import { MobileMenu } from "@/components/MobileMenu";
@@ -180,7 +185,7 @@ export default function ProjectDetailClient({
           <a href={`${home}#industries`}>{t("Navbar.links.industries")}</a>
           <a href={`${home}#projects`}>{t("Navbar.links.projects")}</a>
           <a href={`${home}#process`}>{t("Navbar.links.engineering")}</a>
-          <a href={`${home}#why-projex`}>{t("Navbar.links.company")}</a>
+          <a href={`${home}#why-archai`}>{t("Navbar.links.company")}</a>
           <a href={`${home}#contact`}>{t("Navbar.links.contact")}</a>
         </div>
 
@@ -198,10 +203,10 @@ export default function ProjectDetailClient({
             <a
               href={arHref}
               className={`locale-link${currentLocale === "ar" ? " active" : ""}`}
-              aria-label="Ø§Ù„عØ±Ø¨ÙŠØ©"
+              aria-label="العربية"
               data-locale="ar"
             >
-              ع
+              AR
             </a>
           </div>
 
@@ -249,7 +254,7 @@ export default function ProjectDetailClient({
           <MobileMenu siteSettings={siteSettings} />
         </div>
 
-        <a className="nav-action" href={getProjectCtaUrl(siteSettings)}>
+        <a className="nav-action" href={getProjectCtaUrl(siteSettings, locale)}>
           {t("Navbar.cta")} <ArrowUpRight size={16} />
         </a>
       </nav>
@@ -339,7 +344,7 @@ export default function ProjectDetailClient({
           </h2>
           <p>{t("BlogPage.cta.description")}</p>
           <div className="contact-cta-actions">
-            <a className="button-primary" href={getProjectCtaUrl(siteSettings)}>
+            <a className="button-primary" href={getProjectCtaUrl(siteSettings, locale)}>
               {t("BlogPage.cta.primaryCta")} <ArrowUpRight size={16} />
             </a>
             <a className="button-secondary" href={portfolioHref}>
@@ -461,7 +466,7 @@ export default function ProjectDetailClient({
             </h3>
             <ul className="footer-links">
               <li>
-                <a href={`${home}#why-projex`}>
+                <a href={`${home}#why-archai`}>
                   {t("Footer.columns.resources.links.whyProjex")}
                 </a>
               </li>
@@ -503,9 +508,25 @@ export default function ProjectDetailClient({
             <p className="footer-contact-prompt">
               {t("Footer.columns.contact.prompt")}
             </p>
+            <ul className="footer-contact-list">
+              <li>
+                <a href={`tel:+${getCompanyPhoneDigits(siteSettings)}`}>
+                  {getCompanyPhoneDisplay(siteSettings)}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${getCompanyEmail(siteSettings)}`}>
+                  {getCompanyEmail(siteSettings)}
+                </a>
+              </li>
+              <li>
+                {siteSettings?.address?.[locale === "ar" ? "ar" : "en"]?.trim() ||
+                  t("Footer.columns.contact.location")}
+              </li>
+            </ul>
             <a
               className="footer-contact-cta"
-              href={getProjectCtaUrl(siteSettings)}
+              href={getProjectCtaUrl(siteSettings, locale)}
             >
               {t("Footer.columns.contact.cta")}
               <ArrowUpRight size={16} />
@@ -522,8 +543,8 @@ export default function ProjectDetailClient({
             })}
           </p>
           <div className="footer-legal">
-            <a href="#footer">{t("Footer.bottomBar.privacy")}</a>
-            <a href="#footer">{t("Footer.bottomBar.terms")}</a>
+            <a href={`/${locale}/privacy`}>{t("Footer.bottomBar.privacy")}</a>
+            <a href={`/${locale}/terms`}>{t("Footer.bottomBar.terms")}</a>
           </div>
         </div>
       </footer>

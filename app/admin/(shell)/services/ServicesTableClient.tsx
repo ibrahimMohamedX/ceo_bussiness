@@ -84,7 +84,7 @@ export default function ServicesTableClient({ services }: ServicesTableClientPro
             {
               key: 'featured',
               content: s.featured ? (
-                <span className="text-green-400">âœ“</span>
+                <span className="text-green-400">✓</span>
               ) : (
                 <span className="text-[var(--muted-foreground)]/50">—</span>
               ),

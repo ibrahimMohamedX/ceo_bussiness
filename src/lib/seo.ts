@@ -6,14 +6,14 @@ import type { Metadata } from "next";
 /*  Precedence:                                                        */
 /*   1. NEXT_PUBLIC_SITE_URL  — explicit, owner-controlled config.     */
 /*      Set this in Vercel/Wrangler env when a custom domain goes live. */
-/*   2. Current verified deployment host (archai-website-navy.vercel.app).
+/*   2. Current production host (archaisolutions.vercel.app).             */
 /*                                                                     */
 /*  We deliberately do NOT read VERCEL_URL: it changes per preview     */
 /*  deployment, which would leak preview hosts into canonicals and     */
 /*  the sitemap. The fallback is the currently verified production     */
 /*  hostname; change it only by setting NEXT_PUBLIC_SITE_URL.          */
 /* ------------------------------------------------------------------ */
-const FALLBACK_SITE_URL = "https://archai-website-navy.vercel.app";
+const FALLBACK_SITE_URL = "https://archaisolutions.vercel.app";
 
 function normalizeUrl(url: string): string {
   return url.replace(/\/+$/, "");

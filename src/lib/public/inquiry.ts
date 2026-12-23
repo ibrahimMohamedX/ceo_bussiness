@@ -85,7 +85,98 @@ export async function submitInquiry(input: SubmitInquiryInput): Promise<SubmitIn
   if (input.sourcePath) record.sourcePath = input.sourcePath
 
   const docRef = await db.collection('inquiries').add(record)
+
+  // Owner notification is best-effort: the inquiry is already stored, so a
+  // mail/webhook failure must never surface to the visitor.
+  await notifyOwner({
+    name: record.name as string,
+    email: record.email as string,
+    phone: record.phone as string | undefined,
+    company: record.company as string | undefined,
+    service: record.service as string,
+    budget: record.budget as string | undefined,
+    message: record.message as string,
+    locale: record.locale as string,
+  })
+
   return { ok: true, id: docRef.id }
+}
+
+interface OwnerNotification {
+  name: string
+  email: string
+  phone?: string
+  company?: string
+  service: string
+  budget?: string
+  message: string
+  locale: string
+}
+
+/**
+ * Notify the owner of a new inquiry.
+ *
+ * Two optional channels, both configured with environment variables and both
+ * skipped silently when unset:
+ *   RESEND_API_KEY + INQUIRY_NOTIFY_EMAIL  -> transactional email
+ *   INQUIRY_WEBHOOK_URL                    -> JSON POST (Zapier, Make, a bot)
+ * Without them the inquiry still lands in the dashboard's Inquiries list.
+ */
+async function notifyOwner(data: OwnerNotification): Promise<void> {
+  const lines = [
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    data.phone ? `Phone: ${data.phone}` : null,
+    data.company ? `Company: ${data.company}` : null,
+    `Service: ${data.service}`,
+    data.budget ? `Budget: ${data.budget}` : null,
+    `Language: ${data.locale}`,
+    '',
+    data.message,
+  ].filter(Boolean)
+
+  const resendKey = process.env.RESEND_API_KEY?.trim()
+  const notifyEmail = process.env.INQUIRY_NOTIFY_EMAIL?.trim()
+  const webhook = process.env.INQUIRY_WEBHOOK_URL?.trim()
+
+  const tasks: Promise<unknown>[] = []
+
+  if (resendKey && notifyEmail) {
+    tasks.push(
+      fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: process.env.INQUIRY_FROM_EMAIL?.trim() || 'Archai Website <onboarding@resend.dev>',
+          to: [notifyEmail],
+          reply_to: data.email,
+          subject: `New project inquiry from ${data.name}`,
+          text: lines.join('\n'),
+        }),
+      }),
+    )
+  }
+
+  if (webhook) {
+    tasks.push(
+      fetch(webhook, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type: 'inquiry.created', ...data }),
+      }),
+    )
+  }
+
+  if (!tasks.length) return
+
+  try {
+    await Promise.all(tasks)
+  } catch (error) {
+    console.error('[inquiry] owner notification failed', error)
+  }
 }
 
 function validatePublicInput(input: SubmitInquiryInput): void {

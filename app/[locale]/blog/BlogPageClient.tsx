@@ -15,6 +15,11 @@ import Image from "next/image";
 import type { PublicBlogPost } from "@/src/lib/public/blog";
 import type { PublicSiteSettings } from "@/src/lib/public/settings";
 import { getProjectCtaUrl } from "@/src/lib/project-cta";
+import {
+  getCompanyEmail,
+  getCompanyPhoneDigits,
+  getCompanyPhoneDisplay,
+} from "@/src/lib/project-cta";
 import { Brand } from "@/components/Brand";
 import { MobileMenu } from "@/components/MobileMenu";
 import { FooterBrandLogo } from "@/components/FooterBrandLogo";
@@ -120,7 +125,7 @@ export default function BlogPageClient({
           <a href={`${home}#industries`}>{t("Navbar.links.industries")}</a>
           <a href={`${home}#projects`}>{t("Navbar.links.projects")}</a>
           <a href={`${home}#process`}>{t("Navbar.links.engineering")}</a>
-          <a href={`${home}#why-projex`}>{t("Navbar.links.company")}</a>
+          <a href={`${home}#why-archai`}>{t("Navbar.links.company")}</a>
           <a href={`${home}#contact`}>{t("Navbar.links.contact")}</a>
         </div>
 
@@ -138,10 +143,10 @@ export default function BlogPageClient({
             <a
               href={arHref}
               className={`locale-link${currentLocale === "ar" ? " active" : ""}`}
-              aria-label="Ø§Ù„عØ±Ø¨ÙŠØ©"
+              aria-label="العربية"
               data-locale="ar"
             >
-              ع
+              AR
             </a>
           </div>
 
@@ -189,7 +194,7 @@ export default function BlogPageClient({
           <MobileMenu siteSettings={siteSettings} />
         </div>
 
-        <a className="nav-action" href={getProjectCtaUrl(siteSettings)}>
+        <a className="nav-action" href={getProjectCtaUrl(siteSettings, locale)}>
           {t("Navbar.cta")} <ArrowUpRight size={16} />
         </a>
       </nav>
@@ -205,11 +210,13 @@ export default function BlogPageClient({
           <em>{t("BlogPage.hero.title.line2")}</em>
         </h1>
         <p>{t("BlogPage.hero.description")}</p>
-        <div className="hero-actions">
-          <a className="button-primary" href={`#articles`}>
-            {t("BlogPage.featured.cta")} <ArrowUpRight size={16} />
-          </a>
-        </div>
+        {posts.length > 0 && (
+          <div className="hero-actions">
+            <a className="button-primary" href={`#articles`}>
+              {t("BlogPage.featured.cta")} <ArrowUpRight size={16} />
+            </a>
+          </div>
+        )}
       </section>
 
       {/* â”€â”€ 2. Article grid (dynamic from Firestore) â”€â”€ */}
@@ -318,7 +325,7 @@ export default function BlogPageClient({
           </h2>
           <p>{t("BlogPage.cta.description")}</p>
           <div className="contact-cta-actions">
-            <a className="button-primary" href={getProjectCtaUrl(siteSettings)}>
+            <a className="button-primary" href={getProjectCtaUrl(siteSettings, locale)}>
               {t("BlogPage.cta.primaryCta")} <ArrowUpRight size={16} />
             </a>
             <a className="button-secondary" href={portfolioHref}>
@@ -441,7 +448,7 @@ export default function BlogPageClient({
             </h3>
             <ul className="footer-links">
               <li>
-                <a href={`${home}#why-projex`}>
+                <a href={`${home}#why-archai`}>
                   {t("Footer.columns.resources.links.whyProjex")}
                 </a>
               </li>
@@ -483,9 +490,25 @@ export default function BlogPageClient({
             <p className="footer-contact-prompt">
               {t("Footer.columns.contact.prompt")}
             </p>
+            <ul className="footer-contact-list">
+              <li>
+                <a href={`tel:+${getCompanyPhoneDigits(siteSettings)}`}>
+                  {getCompanyPhoneDisplay(siteSettings)}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${getCompanyEmail(siteSettings)}`}>
+                  {getCompanyEmail(siteSettings)}
+                </a>
+              </li>
+              <li>
+                {siteSettings?.address?.[locale === "ar" ? "ar" : "en"]?.trim() ||
+                  t("Footer.columns.contact.location")}
+              </li>
+            </ul>
             <a
               className="footer-contact-cta"
-              href={getProjectCtaUrl(siteSettings)}
+              href={getProjectCtaUrl(siteSettings, locale)}
             >
               {t("Footer.columns.contact.cta")}
               <ArrowUpRight size={16} />

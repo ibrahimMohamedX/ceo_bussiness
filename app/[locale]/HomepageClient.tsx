@@ -76,6 +76,11 @@ import {
   getEngineersWhatsAppUrl,
   getProjectCtaUrl,
 } from "@/src/lib/project-cta";
+import {
+  getCompanyEmail,
+  getCompanyPhoneDigits,
+  getCompanyPhoneDisplay,
+} from "@/src/lib/project-cta";
 import { Brand } from "@/components/Brand";
 import { FooterBrandLogo } from "@/components/FooterBrandLogo";
 import { AppIcon } from "@/components/AppIcon";
@@ -433,13 +438,13 @@ function WhyProjexCard({
 }) {
   return (
     <article
-      className={`why-projex-card${featured ? " why-projex-card--featured" : ""}`}
+      className={`why-archai-card${featured ? " why-archai-card--featured" : ""}`}
       style={{ "--card-index": index } as React.CSSProperties}
     >
-      <div className="why-projex-icon">
+      <div className="why-archai-icon">
         <AppIcon icon={card.icon} size="xl" />
       </div>
-      <div className="why-projex-card-body">
+      <div className="why-archai-card-body">
         <h3>{t(`WhyProjex.cards.${card.key}.title`)}</h3>
         <p>{t(`WhyProjex.cards.${card.key}.description`)}</p>
       </div>
@@ -669,7 +674,7 @@ export default function HomepageClient({
           <a href="#projects">{t("Navbar.links.projects")}</a>
           <a href="#process">{t("Navbar.links.engineering")}</a>
           <a href={`/${locale}/about`}>{t("Navbar.links.about")}</a>
-          <a href="#why-projex">{t("Navbar.links.company")}</a>
+          <a href="#why-archai">{t("Navbar.links.company")}</a>
           <a href="#contact">{t("Navbar.links.contact")}</a>
         </div>
 
@@ -688,10 +693,10 @@ export default function HomepageClient({
             <a
               href={arHref}
               className={`locale-link${locale === "ar" ? " active" : ""}`}
-              aria-label="Ø§Ù„عØ±Ø¨ÙŠØ©"
+              aria-label="العربية"
               data-locale="ar"
             >
-              ع
+              AR
             </a>
           </div>
 
@@ -741,7 +746,7 @@ export default function HomepageClient({
           <MobileMenu siteSettings={siteSettings} />
         </div>
 
-        <a className="nav-action" href={getProjectCtaUrl(siteSettings)}>
+        <a className="nav-action" href={getProjectCtaUrl(siteSettings, locale)}>
           {t("Navbar.cta")} <ArrowUpRight size={16} />
         </a>
       </nav>
@@ -772,7 +777,7 @@ export default function HomepageClient({
             <div className="hero-actions">
               <a
                 className="button-primary"
-                href={getProjectCtaUrl(siteSettings)}
+                href={getProjectCtaUrl(siteSettings, locale)}
               >
                 {t("Hero.primaryCta")} <ArrowUpRight size={16} />
               </a>
@@ -1059,8 +1064,8 @@ export default function HomepageClient({
       </section>
 
       {/* â”€â”€ Why PROJEX â”€â”€ */}
-      <section className="why-projex-section" id="why-projex">
-        <Reveal className="why-projex-intro">
+      <section className="why-archai-section" id="why-archai">
+        <Reveal className="why-archai-intro">
           <Eyebrow label={t("WhyProjex.eyebrow")} />
           <h2>
             {t("WhyProjex.title.line1")}
@@ -1069,7 +1074,7 @@ export default function HomepageClient({
           </h2>
           <p>{t("WhyProjex.description")}</p>
         </Reveal>
-        <div className="why-projex-pillars">
+        <div className="why-archai-pillars">
           {whyProjexCards.slice(0, 2).map((card, index) => (
             <Reveal key={card.key} delay={index * 90}>
               <WhyProjexCard
@@ -1081,7 +1086,7 @@ export default function HomepageClient({
             </Reveal>
           ))}
         </div>
-        <div className="why-projex-support">
+        <div className="why-archai-support">
           {whyProjexCards.slice(2).map((card, index) => (
             <Reveal key={card.key} delay={index * 90}>
               <WhyProjexCard card={card} t={t} index={index + 2} />
@@ -1154,7 +1159,7 @@ export default function HomepageClient({
           </h2>
           <p>{t("ContactCta.description")}</p>
           <div className="contact-cta-actions">
-            <a className="button-primary" href={getProjectCtaUrl(siteSettings)}>
+            <a className="button-primary" href={getProjectCtaUrl(siteSettings, locale)}>
               {t("ContactCta.primaryCta")} <ArrowUpRight size={16} />
             </a>
             <a
@@ -1287,7 +1292,7 @@ export default function HomepageClient({
             </h3>
             <ul className="footer-links">
               <li>
-                <a href="#why-projex">
+                <a href="#why-archai">
                   {t("Footer.columns.resources.links.whyProjex")}
                 </a>
               </li>
@@ -1327,9 +1332,25 @@ export default function HomepageClient({
             <p className="footer-contact-prompt">
               {t("Footer.columns.contact.prompt")}
             </p>
+            <ul className="footer-contact-list">
+              <li>
+                <a href={`tel:+${getCompanyPhoneDigits(siteSettings)}`}>
+                  {getCompanyPhoneDisplay(siteSettings)}
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${getCompanyEmail(siteSettings)}`}>
+                  {getCompanyEmail(siteSettings)}
+                </a>
+              </li>
+              <li>
+                {siteSettings?.address?.[locale === "ar" ? "ar" : "en"]?.trim() ||
+                  t("Footer.columns.contact.location")}
+              </li>
+            </ul>
             <a
               className="footer-contact-cta"
-              href={getProjectCtaUrl(siteSettings)}
+              href={getProjectCtaUrl(siteSettings, locale)}
             >
               {t("Footer.columns.contact.cta")}
               <ArrowUpRight size={16} />
@@ -1348,8 +1369,8 @@ export default function HomepageClient({
             })}
           </p>
           <div className="footer-legal">
-            <a href="#footer">{t("Footer.bottomBar.privacy")}</a>
-            <a href="#footer">{t("Footer.bottomBar.terms")}</a>
+            <a href={`/${locale}/privacy`}>{t("Footer.bottomBar.privacy")}</a>
+            <a href={`/${locale}/terms`}>{t("Footer.bottomBar.terms")}</a>
           </div>
         </div>
       </footer>

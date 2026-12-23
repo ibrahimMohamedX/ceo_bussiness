@@ -30,7 +30,7 @@ export function MobileMenu({
     { href: `${home}#industries`, label: t("Navbar.links.industries") },
     { href: `${home}#projects`, label: t("Navbar.links.projects") },
     { href: `${home}#process`, label: t("Navbar.links.engineering") },
-    { href: `${home}#why-projex`, label: t("Navbar.links.company") },
+    { href: `${home}#why-archai`, label: t("Navbar.links.company") },
     { href: `${home}#contact`, label: t("Navbar.links.contact") },
   ];
 
@@ -72,7 +72,7 @@ export function MobileMenu({
           </nav>
           <a
             className="button-primary mobile-drawer-cta"
-            href={getProjectCtaUrl(siteSettings)}
+            href={getProjectCtaUrl(siteSettings, locale)}
             onClick={() => setOpen(false)}
           >
             {t("Navbar.cta")} <ArrowUpRight size={16} />
