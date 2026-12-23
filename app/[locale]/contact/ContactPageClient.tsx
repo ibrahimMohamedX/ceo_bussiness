@@ -24,9 +24,11 @@ const BUDGETS = ['notSure', 'under25', '25to75', '75to200', 'over200'] as const
 export default function ContactPageClient({
   locale,
   siteSettings,
+  formEnabled = true,
 }: {
   locale: string
   siteSettings: PublicSiteSettings | null
+  formEnabled?: boolean
 }) {
   const t = useTranslations()
   const home = `/${locale}`
@@ -130,7 +132,26 @@ export default function ContactPageClient({
 
         <div className="contact-page-grid">
           <div className="contact-card">
-            {status === 'sent' ? (
+            {!formEnabled ? (
+              <div className="contact-disabled" role="status">
+                <h2>{t('ContactPage.form.disabledTitle')}</h2>
+                <p>{t('ContactPage.form.disabledBody')}</p>
+                <a
+                  className="button-primary contact-disabled-cta"
+                  href={`mailto:${getCompanyEmail(siteSettings)}`}
+                >
+                  {getCompanyEmail(siteSettings)}
+                </a>
+                <a
+                  className="button-secondary contact-disabled-cta"
+                  href={getEngineersWhatsAppUrl(siteSettings)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t('ContactCta.secondaryCta')} <ArrowUpRight size={16} />
+                </a>
+              </div>
+            ) : status === 'sent' ? (
               <div className="contact-success" role="status" aria-live="polite">
                 <span className="contact-success-icon" aria-hidden="true">
                   <Check size={22} />

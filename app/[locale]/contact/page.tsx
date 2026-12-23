@@ -30,5 +30,20 @@ export default async function ContactPage({
   const { locale } = await params
   const siteSettings = await getSiteSettings()
 
-  return <ContactPageClient locale={locale} siteSettings={siteSettings} />
+  // The form can only write when the server has database credentials. A preview
+  // deployment deliberately does not, so it shows a disabled state instead of a
+  // button that spins: no preview visitor can create an inquiry in production.
+  const formEnabled = Boolean(
+    process.env.FIREBASE_PROJECT_ID &&
+      process.env.FIREBASE_CLIENT_EMAIL &&
+      process.env.FIREBASE_PRIVATE_KEY,
+  )
+
+  return (
+    <ContactPageClient
+      locale={locale}
+      siteSettings={siteSettings}
+      formEnabled={formEnabled}
+    />
+  )
 }

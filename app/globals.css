@@ -5742,3 +5742,33 @@ html.light .v2-button-primary {
     padding: 16px 20px 36px;
   }
 }
+
+.contact-disabled {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 2px;
+}
+
+.contact-disabled h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.contact-disabled p {
+  margin: 0;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+  max-width: 52ch;
+}
+
+.contact-disabled-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  text-decoration: none;
+}

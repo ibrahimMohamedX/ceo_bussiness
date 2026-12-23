@@ -1400,7 +1400,9 @@
       "another": "Send another inquiry",
       "errorTitle": "That did not go through.",
       "error": "Please check the fields and try again, or message us on WhatsApp.",
-      "privacy": "We use your details only to answer this inquiry."
+      "privacy": "We use your details only to answer this inquiry.",
+      "disabledTitle": "The form is not connected on this preview.",
+      "disabledBody": "This is a preview build with no database behind it, so sending is disabled here on purpose. The live site takes inquiries normally. Reach us directly in the meantime:"
     },
     "aside": {
       "title": "Prefer to talk first?",

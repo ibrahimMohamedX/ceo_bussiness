@@ -7,6 +7,7 @@ import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
 import { contactHref, getCompanyEmail, getCompanyPhoneDisplay } from '@/src/lib/project-cta'
 import type { PublicProject } from '@/src/lib/public/projects'
+import { PORTFOLIO_EXAMPLES } from '@/content/portfolio-seed'
 import type { PublicSiteSettings } from '@/src/lib/public/settings'
 
 const CLOUD = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME ?? ''
@@ -20,11 +21,6 @@ function shot(publicId: string | undefined, width = 1200): string {
   if (!publicId || !CLOUD) return ''
   const path = publicId.split('/').map(encodeURIComponent).join('/')
   return `https://res.cloudinary.com/${CLOUD}/image/upload/f_auto,q_auto,w_${width}/${path}`
-}
-
-function projectImage(project: PublicProject): string {
-  const cover = project.media?.find((item) => item.isCover) ?? project.media?.[0]
-  return shot(cover?.publicId, 1200)
 }
 
 export default function Home2({
@@ -41,7 +37,29 @@ export default function Home2({
   const pick = (value?: { en?: string; ar?: string } | null) =>
     (isAr ? value?.ar : value?.en)?.trim() || value?.en?.trim() || ''
 
-  const work = projects.slice(0, 6)
+  // Production reads Firestore. A preview has no database credentials by
+  // design, so it falls back to examples that are already public on the live
+  // site rather than showing a misleading empty grid.
+  const cards = projects.length
+    ? projects.slice(0, 6).map((project) => {
+        const cover = project.media?.find((item) => item.isCover) ?? project.media?.[0]
+        return {
+          key: project.id,
+          href: `/${locale}/portfolio/${project.slug}`,
+          category: project.category,
+          title: pick(project.title),
+          summary: pick(project.summary),
+          image: shot(cover?.publicId, 1200),
+        }
+      })
+    : PORTFOLIO_EXAMPLES.map((example) => ({
+        key: example.slug,
+        href: `/${locale}/portfolio/${example.slug}`,
+        category: example.category,
+        title: pick(example.title),
+        summary: pick(example.summary),
+        image: shot(example.publicId, 1200),
+      }))
 
   return (
     <>
@@ -67,10 +85,12 @@ export default function Home2({
           </div>
 
           <dl className="v2-facts">
-            <div>
-              <dt>{t('Home2.facts.systems.label')}</dt>
-              <dd>{projects.length}</dd>
-            </div>
+            {projects.length > 0 && (
+              <div>
+                <dt>{t('Home2.facts.systems.label')}</dt>
+                <dd>{projects.length}</dd>
+              </div>
+            )}
             <div>
               <dt>{t('Home2.facts.focus.label')}</dt>
               <dd>{t('Home2.facts.focus.value')}</dd>
@@ -96,43 +116,32 @@ export default function Home2({
           </div>
           <p className="v2-section-lead">{t('Home2.work.lead')}</p>
 
-          {work.length === 0 ? (
-            <p className="v2-empty">{t('Home2.work.empty')}</p>
-          ) : (
-            <div className="v2-grid">
-              {work.map((project) => {
-                const image = projectImage(project)
-                return (
-                  <a
-                    key={project.id}
-                    className="v2-card"
-                    href={`/${locale}/portfolio/${project.slug}`}
-                  >
-                    <span className="v2-card-media">
-                      {image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
-                          src={image}
-                          alt={pick(project.title)}
-                          width={1200}
-                          height={750}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      ) : (
-                        <span className="v2-card-media-empty" aria-hidden="true" />
-                      )}
-                    </span>
-                    <span className="v2-card-body">
-                      <span className="v2-card-tag">{project.category}</span>
-                      <strong>{pick(project.title)}</strong>
-                      <span className="v2-card-summary">{pick(project.summary)}</span>
-                    </span>
-                  </a>
-                )
-              })}
-            </div>
-          )}
+          <div className="v2-grid">
+            {cards.map((card) => (
+              <a key={card.key} className="v2-card" href={card.href}>
+                <span className="v2-card-media">
+                  {card.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={card.image}
+                      alt={card.title}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <span className="v2-card-media-empty" aria-hidden="true" />
+                  )}
+                </span>
+                <span className="v2-card-body">
+                  <span className="v2-card-tag">{card.category}</span>
+                  <strong>{card.title}</strong>
+                  <span className="v2-card-summary">{card.summary}</span>
+                </span>
+              </a>
+            ))}
+          </div>
         </section>
 
         {/* What we do ------------------------------------------------- */}
