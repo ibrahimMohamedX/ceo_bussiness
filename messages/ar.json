@@ -1521,5 +1521,28 @@
       "contactHeading": "تواصل",
       "notes": "ملاحظات هندسية"
     }
+  },
+  "Home3": {
+    "hero": {
+      "note": "مهندس هو الذي يرد، لا نص بيعي."
+    },
+    "metrics": {
+      "systems": "أنظمة مختارة",
+      "servicesValue": "3",
+      "services": "خطوط الخدمة",
+      "languagesValue": "2",
+      "languages": "العربية والإنجليزية",
+      "replyValue": "1",
+      "reply": "يوم عمل للرد"
+    },
+    "kickers": {
+      "work": "01 — أعمالنا",
+      "services": "02 — الخدمات",
+      "process": "03 — طريقة العمل"
+    },
+    "contact": {
+      "email": "راسلنا بالبريد",
+      "call": "اتصل بنا"
+    }
   }
 }

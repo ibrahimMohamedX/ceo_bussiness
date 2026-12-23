@@ -1521,5 +1521,28 @@
       "contactHeading": "Contact",
       "notes": "Engineering notes"
     }
+  },
+  "Home3": {
+    "hero": {
+      "note": "An engineer answers, not a sales script."
+    },
+    "metrics": {
+      "systems": "Selected systems",
+      "servicesValue": "3",
+      "services": "Service lines",
+      "languagesValue": "2",
+      "languages": "Arabic and English",
+      "replyValue": "1",
+      "reply": "Business day to reply"
+    },
+    "kickers": {
+      "work": "01 — Work",
+      "services": "02 — Services",
+      "process": "03 — Process"
+    },
+    "contact": {
+      "email": "Email us",
+      "call": "Call us"
+    }
   }
 }

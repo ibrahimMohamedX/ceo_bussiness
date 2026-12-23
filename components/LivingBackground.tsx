@@ -67,19 +67,22 @@ const DARK: Palette = {
 };
 
 const LIGHT: Palette = {
+  // Darker motes than the first light palette: on a paper ground the
+  // particles have to read as ink specks, not as glow. The washes stay
+  // cyan but drop to 2-4% so the page still looks like paper.
   cores: [
-    [8, 145, 178],
-    [8, 145, 178],
-    [8, 145, 178],
-    [36, 99, 117],
-    [64, 130, 148],
+    [10, 88, 102],
+    [12, 104, 118],
+    [8, 72, 86],
+    [24, 68, 78],
+    [16, 96, 110],
   ],
-  haloAlpha: 0.1,
-  coreAlpha: [0.3, 0.85],
+  haloAlpha: 0.07,
+  coreAlpha: [0.22, 0.6],
   washes: [
-    { rgba: [8, 145, 178], alpha: 0.05, radius: 0.55 },
-    { rgba: [8, 116, 150], alpha: 0.035, radius: 0.42 },
-    { rgba: [8, 145, 178], alpha: 0.03, radius: 0.34 },
+    { rgba: [8, 145, 178], alpha: 0.038, radius: 0.55 },
+    { rgba: [8, 116, 150], alpha: 0.026, radius: 0.42 },
+    { rgba: [8, 145, 178], alpha: 0.02, radius: 0.34 },
   ],
 };
 
@@ -144,8 +147,16 @@ function makeHaloSprites(cores: Rgb[]): HTMLCanvasElement[] {
   });
 }
 
-/** The public theme system keeps a resolved class on <html>. */
+/**
+ * The public theme system keeps a resolved class on <html>. A page that is
+ * deliberately single-theme (the light homepage proposal) marks its root with
+ * `data-bg-theme` and that wins, so the canvas matches the page it sits under
+ * even when the visitor's saved theme is dark.
+ */
 function readTheme(): "dark" | "light" {
+  const marked = document.querySelector<HTMLElement>("[data-bg-theme]");
+  const declared = marked?.dataset.bgTheme;
+  if (declared === "light" || declared === "dark") return declared;
   return document.documentElement.classList.contains("light")
     ? "light"
     : "dark";

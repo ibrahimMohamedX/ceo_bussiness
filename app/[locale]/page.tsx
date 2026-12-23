@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const t = await getTranslations({ locale, namespace: 'metadata.home' })
   return pageMetadata({ locale, path: '', title: t('title'), description: t('description') })
 }
-import Home2 from './Home2'
+import Home3 from './Home3'
 
 /* ------------------------------------------------------------------ */
 /*  Homepage (Server Component)                                       */
@@ -32,6 +32,6 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   void faqs
 
   return (
-    <Home2 locale={locale} projects={featuredProjects} siteSettings={siteSettings} />
+    <Home3 locale={locale} projects={featuredProjects} siteSettings={siteSettings} />
   )
 }
