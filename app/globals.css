@@ -5562,6 +5562,15 @@ html.light .v2-button-primary {
   gap: 32px;
 }
 
+.site-footer-logo {
+  height: 46px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  display: block;
+  margin: 0 0 12px;
+}
+
 .site-footer-wordmark {
   font-size: 1.05rem;
   font-weight: 600;

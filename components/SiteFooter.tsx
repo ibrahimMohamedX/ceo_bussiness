@@ -9,7 +9,9 @@ import {
   getCompanyPhoneDigits,
   getCompanyPhoneDisplay,
 } from '@/src/lib/project-cta'
+import { cloudinaryUrl } from '@/src/lib/cloudinary/url'
 import type { PublicSiteSettings } from '@/src/lib/public/settings'
+import { FALLBACK_LOGO } from '@/components/Brand'
 
 export function SiteFooter({
   locale,
@@ -24,10 +26,21 @@ export function SiteFooter({
     siteSettings?.address?.[locale === 'ar' ? 'ar' : 'en']?.trim() ||
     t('Footer.columns.contact.location')
 
+  // Same logo the header uses: the admin-uploaded mark, with the bundled copy
+  // as the fallback. The old footer rendered it through FooterBrandLogo and the
+  // redesign dropped it; this puts it back.
+  const logoUrl =
+    cloudinaryUrl(
+      siteSettings?.brandLogoPublicId,
+      siteSettings?.brandLogoResourceType ?? 'image',
+    ) || FALLBACK_LOGO
+
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-brand">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logoUrl} alt="" className="brand-logo footer-brand-logo site-footer-logo" />
           <p className="site-footer-wordmark">Archai Solutions</p>
           <p className="site-footer-line">{t('Home2.footer.line')}</p>
         </div>

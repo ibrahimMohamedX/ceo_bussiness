@@ -5,6 +5,9 @@ import { useTranslations } from 'next-intl'
 import { cloudinaryUrl } from '@/src/lib/cloudinary/url'
 import type { PublicSiteSettings } from '@/src/lib/public/settings'
 
+/** Bundled copy of the Archai mark, used when the CMS logo is unavailable. */
+export const FALLBACK_LOGO = '/brand/archai-logo.png'
+
 type BrandProps = {
   locale: string
   home: string
@@ -22,10 +25,15 @@ export function BrandContent({
   const displayLocale = locale === 'ar' ? 'ar' : 'en'
 
   const name = siteSettings?.brandName?.[displayLocale]?.trim()
-  const logoUrl = cloudinaryUrl(
-    siteSettings?.brandLogoPublicId,
-    siteSettings?.brandLogoResourceType ?? 'image',
-  )
+  // The admin-uploaded logo comes from the CMS. When settings cannot be read
+  // (a preview deployment without the production service account, or a fresh
+  // environment) fall back to the bundled copy of the same Archai mark rather
+  // than to a generic CSS placeholder, so the brand is never missing.
+  const logoUrl =
+    cloudinaryUrl(
+      siteSettings?.brandLogoPublicId,
+      siteSettings?.brandLogoResourceType ?? 'image',
+    ) || FALLBACK_LOGO
 
   return (
     <>
