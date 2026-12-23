@@ -9,6 +9,7 @@ import { cloudinaryUrl } from "@/src/lib/cloudinary/url";
 import { SITE_URL } from "@/src/lib/seo";
 import Providers from "./Providers";
 import SeoJsonLd from "@/components/SeoJsonLd";
+import { LivingBackground } from "@/components/LivingBackground";
 import "../globals.css";
 
 /* ── Font system ─────────────────────────────────────────────────
@@ -127,7 +128,11 @@ export default async function LocaleLayout({
     >
       <body className="antialiased">
         {/* Site-wide living background — fixed layer behind all public
-            pages (see .living-bg in globals.css). */}
+            pages (see .living-bg in globals.css). Guarded for cost:
+            pauses when the tab is hidden or the window is blurred, renders
+            at 30fps, caps DPR at 1.5, fewer particles, and a single static
+            frame under prefers-reduced-motion. */}
+        <LivingBackground />
         <Providers locale={locale} messages={messages}>
           {children}
         </Providers>

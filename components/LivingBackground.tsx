@@ -156,7 +156,7 @@ function readTheme(): "dark" | "light" {
  * The public site uses the default (22k). Dashboards pass a calmer
  * value (e.g. 45k) so content stays the focal point.
  */
-export function LivingBackground({ density = 22000 }: { density?: number }) {
+export function LivingBackground({ density = 30000 }: { density?: number }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -182,6 +182,16 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
     let lastT = rand(0, 100);
     let running = false;
     let resizeTimer: ReturnType<typeof setTimeout> | undefined;
+    // Frame budget: the ambience does not need 60fps. Half the frames, the
+    // same look, roughly half the CPU on a phone.
+    const FRAME_MS = 1000 / 30;
+    let lastFrame = 0;
+    // The slow radial washes move imperceptibly, so they are rendered to an
+    // offscreen layer every sixth frame instead of three full-canvas gradient
+    // fills on every frame.
+    const washLayer = document.createElement("canvas");
+    const washCtx = washLayer.getContext("2d");
+    let washTick = 0;
 
     const seedParticles = () => {
       const target = Math.max(16, Math.min(110, Math.round((width * height) / density)));
@@ -191,12 +201,18 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      dpr = Math.min(2, window.devicePixelRatio || 1);
+      dpr = Math.min(1.5, window.devicePixelRatio || 1);
       width = rect.width;
       height = rect.height;
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      washLayer.width = canvas.width;
+      washLayer.height = canvas.height;
+      if (washCtx) {
+        washCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        washTick = 0;
+      }
       if (particles.length === 0) seedParticles();
       else {
         // Keep particles in bounds after a resize.
@@ -208,18 +224,21 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
     };
 
     const drawWashes = (t: number) => {
+      if (!washCtx) return;
+      const target = washCtx;
       const m = Math.min(width, height);
+      target.clearRect(0, 0, width, height);
       palette.washes.forEach((wash, i) => {
         // Each wash drifts on its own slow sine loop.
         const px = width * (0.5 + 0.34 * Math.sin(t * 0.021 + i * 2.4));
         const py = height * (0.42 + 0.3 * Math.cos(t * 0.016 + i * 1.7));
         const rad = m * wash.radius * (1 + 0.08 * Math.sin(t * 0.03 + i));
-        const grad = ctx.createRadialGradient(px, py, 0, px, py, rad);
+        const grad = target.createRadialGradient(px, py, 0, px, py, rad);
         const [r, g, b] = wash.rgba;
         grad.addColorStop(0, `rgba(${r},${g},${b},${wash.alpha})`);
         grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+        target.fillStyle = grad;
+        target.fillRect(0, 0, width, height);
       });
     };
 
@@ -267,12 +286,18 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
     const draw = (t: number, dt: number) => {
       lastT = t;
       ctx.clearRect(0, 0, width, height);
-      drawWashes(t);
+      if (washTick++ % 6 === 0) drawWashes(t);
+      if (washCtx) ctx.drawImage(washLayer, 0, 0, width, height);
       drawParticles(t, dt);
     };
 
     const frame = (now: number) => {
       if (!running) return;
+      if (now - lastFrame < FRAME_MS) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
+      lastFrame = now;
       const t = now / 1000;
       const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
       last = now;
@@ -296,6 +321,9 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
       if (document.hidden) stop();
       else start();
     };
+
+    const onBlur = () => stop();
+    const onFocus = () => start();
 
     // Theme flips arrive as class changes on <html> (same source of
     // truth the html.light token overrides use). Palette + sprites
@@ -335,6 +363,8 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
     } else {
       start();
       document.addEventListener("visibilitychange", onVisibility);
+      window.addEventListener("blur", onBlur);
+      window.addEventListener("focus", onFocus);
     }
 
     return () => {
@@ -343,6 +373,8 @@ export function LivingBackground({ density = 22000 }: { density?: number }) {
       mo.disconnect();
       clearTimeout(resizeTimer);
       document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("blur", onBlur);
+      window.removeEventListener("focus", onFocus);
     };
   }, [density]);
 

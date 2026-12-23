@@ -5072,7 +5072,9 @@ html.light .site-footer {
 }
 
 .v2 {
-  background: var(--v2-bg);
+  /* Transparent so the fixed .living-bg canvas shows through the page;
+     cards and the footer keep their own solid surfaces on top of it. */
+  background: transparent;
   color: var(--v2-text);
   padding-bottom: 96px;
 }
