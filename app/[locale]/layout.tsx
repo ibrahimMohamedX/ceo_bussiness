@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Geist, Geist_Mono, IBM_Plex_Sans_Arabic, Instrument_Serif } from "next/font/google";
 import { headers } from "next/headers";
 import { getMessages } from "next-intl/server";
 import { routing } from "@/src/i18n/routing";
@@ -29,6 +29,16 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-geist-mono",
+  display: "swap",
+});
+
+/* Display serif for the light homepage direction. Latin only: Arabic
+   keeps IBM Plex Sans Arabic, which has no serif companion. */
+const displaySerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -121,7 +131,7 @@ export default async function LocaleLayout({
 
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable} ${arabicSans.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${arabicSans.variable} ${displaySerif.variable}`}
       lang={locale === "ar" ? "ar" : "en"}
       dir={locale === "ar" ? "rtl" : "ltr"}
       suppressHydrationWarning
