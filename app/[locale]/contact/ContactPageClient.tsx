@@ -45,27 +45,35 @@ export default function ContactPageClient({
     const name = String(data.get('name') ?? '').trim()
     setFirstName(name.split(' ')[0] ?? name)
 
-    const result = await submitInquiry({
-      name,
-      company: String(data.get('company') ?? ''),
-      email: String(data.get('email') ?? ''),
-      phone: String(data.get('phone') ?? ''),
-      service: String(data.get('service') ?? ''),
-      budget: String(data.get('budget') ?? ''),
-      message: String(data.get('message') ?? ''),
-      website: String(data.get('website') ?? ''),
-      locale: locale === 'ar' ? 'ar' : 'en',
-      sourcePath: `/${locale}/contact`,
-    })
+    try {
+      const result = await submitInquiry({
+        name,
+        company: String(data.get('company') ?? ''),
+        email: String(data.get('email') ?? ''),
+        phone: String(data.get('phone') ?? ''),
+        service: String(data.get('service') ?? ''),
+        budget: String(data.get('budget') ?? ''),
+        message: String(data.get('message') ?? ''),
+        website: String(data.get('website') ?? ''),
+        locale: locale === 'ar' ? 'ar' : 'en',
+        sourcePath: `/${locale}/contact`,
+      })
 
-    if (result.ok) {
-      setStatus('sent')
-      form.reset()
-      return
+      if (result.ok) {
+        setStatus('sent')
+        form.reset()
+        return
+      }
+
+      setError(result.error ?? t('ContactPage.form.error'))
+      setStatus('error')
+    } catch (submitError) {
+      // A rejected server action (missing credentials, network, cold start)
+      // must never leave the button spinning forever.
+      console.error('[contact] inquiry submit failed', submitError)
+      setError(t('ContactPage.form.error'))
+      setStatus('error')
     }
-
-    setError(result.error ?? t('ContactPage.form.error'))
-    setStatus('error')
   }
 
   return (
