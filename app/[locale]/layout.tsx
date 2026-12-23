@@ -8,7 +8,6 @@ import { getSiteSettings } from "@/src/lib/public/settings";
 import { cloudinaryUrl } from "@/src/lib/cloudinary/url";
 import { SITE_URL } from "@/src/lib/seo";
 import Providers from "./Providers";
-import { LivingBackground } from "@/components/LivingBackground";
 import SeoJsonLd from "@/components/SeoJsonLd";
 import "../globals.css";
 
@@ -129,7 +128,6 @@ export default async function LocaleLayout({
       <body className="antialiased">
         {/* Site-wide living background — fixed layer behind all public
             pages (see .living-bg in globals.css). */}
-        <LivingBackground />
         <Providers locale={locale} messages={messages}>
           {children}
         </Providers>
