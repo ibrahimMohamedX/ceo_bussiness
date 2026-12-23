@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
   title: 'Archai Console — Sign in',
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function AdminLoginLayout({
   children,
 }: {
-  children: React.ReactNode
+  children: ReactNode
 }) {
   return children
 }
