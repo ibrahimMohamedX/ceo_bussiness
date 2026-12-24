@@ -316,16 +316,11 @@ export default function PortfolioPageClient({
       <section
         className="projects-section portfolio-page-work"
         id="work"
-        aria-labelledby="portfolio-work-title"
+        aria-label={t("PortfolioPage.grid.eyebrow")}
       >
         <div className="projects-intro">
           <div className="projects-intro-head">
             <Eyebrow label={t("PortfolioPage.grid.eyebrow")} />
-            <h2 id="portfolio-work-title">
-              {t("PortfolioPage.grid.title.line1")}
-              <br />
-              {t("PortfolioPage.grid.title.line2")}
-            </h2>
           </div>
           <p>{t("PortfolioPage.grid.description")}</p>
         </div>
