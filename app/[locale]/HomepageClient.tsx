@@ -86,6 +86,7 @@ import { FooterBrandLogo } from "@/components/FooterBrandLogo";
 import { AppIcon } from "@/components/AppIcon";
 import { MobileMenu } from "@/components/MobileMenu";
 import { Reveal } from "@/components/Reveal";
+import { HardwareLineup, PartsPanel } from "@/components/HardwareSections";
 
 /* ------------------------------------------------------------------ */
 /*  EYEBROW â€” reused section label (site-consistent)                   */
@@ -658,6 +659,22 @@ export default function HomepageClient({
     },
   ];
 
+  /* Hero product window: the newest real project that has a cover image.
+     No placeholder art — if no project has media, the window is not rendered. */
+  const heroProject = featuredProjects.find((p) => (p.media?.length ?? 0) > 0);
+  const heroMedia =
+    heroProject?.media.find((m) => m.id === heroProject.coverMediaId) ??
+    heroProject?.media[0];
+  const heroLang = locale === "ar" ? "ar" : "en";
+  const heroWindow =
+    heroProject && heroMedia?.url
+      ? {
+          url: heroMedia.url,
+          alt: heroMedia.alt?.[heroLang] || "",
+          title: heroProject.title[heroLang],
+        }
+      : null;
+
   return (
     <main className="foundation-shell">
       {/* â”€â”€ Navbar â”€â”€ */}
@@ -752,68 +769,46 @@ export default function HomepageClient({
       </nav>
 
       {/* â”€â”€ Hero â”€â”€ */}
-      <section className="hero section-grid" id="hero">
-        <div className="hero-copy">
-          <Reveal delay={0}>
-            <div className="eyebrow">
-              <span className="eyebrow-dot" /> {t("Hero.eyebrow.software")}{" "}
-              <span>•</span> {t("Hero.eyebrow.embedded")} <span>•</span>{" "}
-              {t("Hero.eyebrow.ai")}
-            </div>
-          </Reveal>
-          <Reveal delay={90}>
-            <h1>
-              {t("Hero.title.line1")}
-              <br />
-              <em>{t("Hero.title.line2")}</em>
-              <br />
-              {t("Hero.title.line3")}
-            </h1>
-          </Reveal>
+      <section className="hero hero-plain" id="hero">
+        <Reveal delay={0}>
+          <h1 className="hero-line">{t("Hero.oneLiner")}</h1>
+        </Reveal>
+        <Reveal delay={90}>
+          <div className="hero-actions">
+            <a
+              className="button-primary"
+              href={getProjectCtaUrl(siteSettings, locale)}
+            >
+              {t("Hero.primaryCta")} <ArrowUpRight size={16} />
+            </a>
+            <a className="button-secondary" href={servicesHref}>
+              {t("Hero.secondaryCta")} <ArrowUpRight size={16} />
+            </a>
+          </div>
+        </Reveal>
+        {heroWindow ? (
           <Reveal delay={180}>
-            <p className="hero-lede">{t("Hero.description")}</p>
+            <figure className="hero-window">
+              <div className="hero-window-bar" aria-hidden="true">
+                <span className="hero-window-dot" />
+                <span className="hero-window-dot" />
+                <span className="hero-window-dot" />
+                <span className="hero-window-title">{heroWindow.title}</span>
+              </div>
+              <div className="hero-window-shot">
+                <Image
+                  src={heroWindow.url}
+                  alt={heroWindow.alt}
+                  fill
+                  sizes="(max-width: 900px) 100vw, 1180px"
+                  quality={82}
+                  priority
+                  className="hero-window-image"
+                />
+              </div>
+            </figure>
           </Reveal>
-          <Reveal delay={270}>
-            <div className="hero-actions">
-              <a
-                className="button-primary"
-                href={getProjectCtaUrl(siteSettings, locale)}
-              >
-                {t("Hero.primaryCta")} <ArrowUpRight size={16} />
-              </a>
-              <a className="button-secondary" href={servicesHref}>
-                {t("Hero.secondaryCta")} <ArrowUpRight size={16} />
-              </a>
-            </div>
-          </Reveal>
-          <Reveal delay={360}>
-            <div className="hero-highlights">
-              <span>
-                <AppIcon icon={Cpu} size="md" />{" "}
-                {t("Hero.highlights.engineering")}
-              </span>
-              <span>
-                <AppIcon icon={ShieldCheck} size="md" />{" "}
-                {t("Hero.highlights.reliable")}
-              </span>
-              <span>
-                <AppIcon icon={CircuitBoard} size="md" />{" "}
-                {t("Hero.highlights.hardware")}
-              </span>
-              <span>
-                <AppIcon icon={BrainCircuit} size="md" />{" "}
-                {t("Hero.highlights.ai")}
-              </span>
-            </div>
-          </Reveal>
-          <Reveal delay={450}>
-            <div className="hero-note">
-              <span>{t("Hero.coreCaption")}</span>
-              <b>{t("Hero.corePurpose")}</b>
-            </div>
-          </Reveal>
-        </div>
-        <DigitalCore t={t} />
+        ) : null}
       </section>
 
       {/* â”€â”€ Services â”€â”€ */}
@@ -881,6 +876,11 @@ export default function HomepageClient({
           </Reveal>
         </div>
       </section>
+
+      <HardwareLineup locale={locale} />
+
+      <PartsPanel locale={locale} />
+
 
       {/* â”€â”€ Industries â”€â”€ */}
       <section className="industries" id="industries">
