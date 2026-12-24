@@ -85,7 +85,8 @@
       "impactVerbs": "SOLVE\nTRANSFORM\nEMPOWER"
     },
     "coreStatus": "CORE ACTIVE",
-    "coreCoordinates": "34.0522° N\n118.2437° W"
+    "coreCoordinates": "34.0522° N\n118.2437° W",
+    "oneLiner": "Software and hardware, engineered as one system."
   },
   "Services": {
     "eyebrow": "WHAT WE BUILD",
@@ -1520,29 +1521,6 @@
       "siteHeading": "Site",
       "contactHeading": "Contact",
       "notes": "Engineering notes"
-    }
-  },
-  "Home3": {
-    "hero": {
-      "note": "An engineer answers, not a sales script."
-    },
-    "metrics": {
-      "systems": "Selected systems",
-      "servicesValue": "3",
-      "services": "Service lines",
-      "languagesValue": "2",
-      "languages": "Arabic and English",
-      "replyValue": "1",
-      "reply": "Business day to reply"
-    },
-    "kickers": {
-      "work": "01 — Work",
-      "services": "02 — Services",
-      "process": "03 — Process"
-    },
-    "contact": {
-      "email": "Email us",
-      "call": "Call us"
     }
   }
 }
