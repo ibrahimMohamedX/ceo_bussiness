@@ -666,6 +666,12 @@ export default function HomepageClient({
     heroProject?.media.find((m) => m.id === heroProject.coverMediaId) ??
     heroProject?.media[0];
   const heroLang = locale === "ar" ? "ar" : "en";
+  /* Fallback for the hero window: the real cover image of the featured project
+     WEP POS & Order Management System, taken from the live site and committed at
+     public/media/hero-fallback.jpg. It is his own product image, not a mock. It
+     exists so the hero renders on any environment whose Firestore read returns
+     nothing (preview deployments have no server credentials), instead of leaving
+     a blank rectangle. Live project media still wins when it is available. */
   const heroWindow =
     heroProject && heroMedia?.url
       ? {
@@ -673,7 +679,11 @@ export default function HomepageClient({
           alt: heroMedia.alt?.[heroLang] || "",
           title: heroProject.title[heroLang],
         }
-      : null;
+      : {
+          url: "/media/hero-fallback.jpg",
+          alt: "WEP POS order management system",
+          title: "WEP POS",
+        };
 
   return (
     <main className="foundation-shell">
