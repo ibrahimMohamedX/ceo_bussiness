@@ -666,12 +666,13 @@ export default function HomepageClient({
     heroProject?.media.find((m) => m.id === heroProject.coverMediaId) ??
     heroProject?.media[0];
   const heroLang = locale === "ar" ? "ar" : "en";
-  /* Fallback for the hero window: the real cover image of the featured project
-     WEP POS & Order Management System, taken from the live site and committed at
-     public/media/hero-fallback.jpg. It is his own product image, not a mock. It
-     exists so the hero renders on any environment whose Firestore read returns
-     nothing (preview deployments have no server credentials), instead of leaving
-     a blank rectangle. Live project media still wins when it is available. */
+  /* Fallback for the hero window: the real cover image of the Archai Hub
+     project, taken from the live site and committed at
+     public/media/archai-hub-cover.jpg. It is his own product UI, not a mock, and
+     it is dark like the page so the window reads as part of the site. It exists
+     so the hero renders on any environment whose Firestore read returns nothing
+     (preview deployments have no server credentials), instead of leaving a blank
+     rectangle. Live project media still wins when it is available. */
   const heroWindow =
     heroProject && heroMedia?.url
       ? {
@@ -680,9 +681,9 @@ export default function HomepageClient({
           title: heroProject.title[heroLang],
         }
       : {
-          url: "/media/hero-fallback.jpg",
-          alt: "WEP POS order management system",
-          title: "WEP POS",
+          url: "/media/archai-hub-cover.jpg",
+          alt: "Archai Hub project and team management dashboard",
+          title: "Archai Hub",
         };
 
   return (
