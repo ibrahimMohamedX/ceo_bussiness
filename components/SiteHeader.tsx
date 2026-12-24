@@ -21,15 +21,12 @@ export function SiteHeader({
   siteSettings,
   current,
   path = '',
-  hideTheme = false,
 }: {
   locale: string
   siteSettings: PublicSiteSettings | null
   current?: 'work' | 'services' | 'about' | 'contact'
   /** Locale-relative path of the current page, so the switcher keeps the page. */
   path?: string
-  /** Hide the theme switch on a page that only exists in one theme. */
-  hideTheme?: boolean
 }) {
   const t = useTranslations()
   const { resolvedTheme, setTheme } = useTheme()
@@ -88,16 +85,14 @@ export function SiteHeader({
             </a>
           </div>
 
-          {!hideTheme && (
-            <button
-              type="button"
-              className="site-theme"
-              onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
-              aria-label={t('Navbar.themeLabel')}
-            >
-              {resolvedTheme === 'dark' ? '☾' : '☀'}
-            </button>
-          )}
+          <button
+            type="button"
+            className="site-theme"
+            onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
+            aria-label={t('Navbar.themeLabel')}
+          >
+            {resolvedTheme === 'dark' ? '☾' : '☀'}
+          </button>
 
           <a className="site-cta" href={contactHref(locale)}>
             {t('Home2.nav.cta')} <ArrowUpRight size={15} aria-hidden="true" />
