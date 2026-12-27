@@ -6251,3 +6251,12 @@ html.light .hw-tag {
 html.light .hero-window-shot::after {
   background: linear-gradient(to top, #f4f7f9, transparent);
 }
+
+/* ── Anchor clearance ──
+   The topbar is sticky at the top of the viewport (84px desktop, 76px
+   tablet, 68px mobile). Anchor targets keep that much clearance, so a nav
+   jump or a deep link can never park a heading underneath the header. */
+section[id],
+footer[id] {
+  scroll-margin-top: 96px;
+}
